@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#3d000f" />
+  <title>Digital Tasbih — Prayer Counter</title>
+  <meta name="description" content="A beautiful digital tasbih prayer counter. Count your dhikr with elegance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Floating particles background -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Main container -->
+  <div class="page-wrapper">
+
+    <!-- Header -->
+    <header class="header">
+      <!-- Sound toggle -->
+      <button class="sound-toggle" id="sound-toggle" aria-label="Toggle sound" title="Toggle sound">
+        <svg id="sound-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+      </button>
+      <div class="header-ornament">﷽</div>
+      <h1 class="header-title">Digital Tasbih</h1>
+      <p class="header-subtitle">سُبْحَانَ اللَّهِ — Glory be to Allah</p>
+    </header>
+
+    <!-- Dhikr selector -->
+    <div class="dhikr-selector">
+      <button class="dhikr-btn active" data-dhikr="سُبْحَانَ اللَّه" data-limit="33" id="btn-subhan">Subhan Allah</button>
+      <button class="dhikr-btn" data-dhikr="اَلْحَمْدُ لِلَّه" data-limit="33" id="btn-alhamd">Alhamdulillah</button>
+      <button class="dhikr-btn" data-dhikr="اَللَّهُ أَكْبَر" data-limit="34" id="btn-allahu">Allahu Akbar</button>
+    </div>
+
+    <!-- Counter card -->
+    <div class="counter-card">
+
+      <!-- Ring ornament top -->
+      <div class="ring-top">
+        <div class="ring-display">
+          <span class="ring-count" id="ring-count">0</span>
+        </div>
+      </div>
+
+      <!-- Current dhikr text -->
+      <div class="dhikr-text" id="dhikr-text">سُبْحَانَ اللَّه</div>
+
+      <!-- Big count display -->
+      <div class="count-display">
+        <div class="count-number" id="count-display">000</div>
+        <div class="count-limit">/ <span id="limit-display">33</span></div>
+      </div>
+
+      <!-- Progress arc -->
+      <div class="progress-wrapper">
+        <svg class="progress-ring" viewBox="0 0 200 200" id="progress-svg">
+          <defs>
+            <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#800020;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#c0003a;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <!-- Track -->
+          <circle class="ring-track" cx="100" cy="100" r="88" />
+          <!-- Progress -->
+          <circle class="ring-progress" cx="100" cy="100" r="88" id="ring-progress" />
+          <!-- Bead dots -->
+          <g id="bead-dots"></g>
+        </svg>
+
+        <!-- Center tap button -->
+        <button class="tap-button" id="tap-btn" aria-label="Count">
+          <div class="tap-ripple" id="tap-ripple"></div>
+          <div class="tap-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+              <path d="M20 4C20 4 10 12 10 22C10 27.523 14.477 32 20 32C25.523 32 30 27.523 30 22C30 12 20 4 20 4Z" fill="white" opacity="0.9"/>
+              <circle cx="20" cy="22" r="4" fill="white"/>
+            </svg>
+          </div>
+          <span class="tap-label">TAP</span>
+        </button>
+      </div>
+
+      <!-- Sessions counter -->
+      <div class="sessions-bar">
+        <div class="session-item">
+          <span class="session-value" id="sessions-count">0</span>
+          <span class="session-label">Sessions</span>
+        </div>
+        <div class="session-divider"></div>
+        <div class="session-item">
+          <span class="session-value" id="total-count">0</span>
+          <span class="session-label">Total</span>
+        </div>
+        <div class="session-divider"></div>
+        <div class="session-item">
+          <span class="session-value" id="streak-count">0</span>
+          <span class="session-label">Streak 🔥</span>
+        </div>
+      </div>
+
+      <!-- Control buttons -->
+      <div class="controls">
+        <button class="ctrl-btn decrease-btn" id="decrease-btn" aria-label="Decrease count">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          <span>Decrease</span>
+        </button>
+
+        <button class="ctrl-btn reset-btn" id="reset-btn" aria-label="Reset counter">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"/>
+            <path d="M3.51 15a9 9 0 1 0 .49-4.95"/>
+          </svg>
+          <span>Restart</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Milestone toast -->
+    <div class="milestone-toast" id="milestone-toast">
+      <span class="milestone-icon">✨</span>
+      <span class="milestone-text" id="milestone-text">MashAllah!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Made with ❤️ for the remembrance of Allah</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
